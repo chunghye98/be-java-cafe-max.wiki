@@ -134,6 +134,56 @@ WebMvcConfigurer를 implements하는 클래스에서 addViewControllers를 overr
 Spring 5 부터는 WebMvcConfigurerAdapter가 deprecated 되었고 WebMvcConfigurer 인터페이스만 구현하면 되게 바뀌었다. 이는 Java 8이 
 클래스의 기능을 다루는 인터페이스에 기본 메서드(default)를 도입해서 추상클래스(adapter)를 사용하지 않아도 바로 구현이 가능하기 때문이다.
 
+## MockMVC
+### mock
+테스트를 위해 실제 객체와 비슷한 모의 객체를 만드는 것을 mocking이라고 한다.    
+웹 어플리케이션에서 컨트롤러를 테스트할 때, 서블릿 컨테이너를 모킹하기 위해서는 @WebMvcTest 또는 @AutoConfiureMockMvc를 이용하면 된다.
+
+### @WebMvcTest
+- @Controller, @RestController가 설정된 클래스들을 찾아 메모리에 생성한다.
+- @Service, @Repository, @Component 가 붙은 객체들은 테스트 대상이 아닌 것으로 처리되어 생성되지 않는다.
+- 실제 구동되는 어플리케이션과 똑같이 컨텍스트를 로드하는 @SpringBootTest 어노테이션보다 가볍게 테스트할 수 있다.
+
+### @AutoConfigureMockMvc
+- Mvc 컨트롤러 테스트를 할 수 있다.
+- @Service, @Repository가 붙은 객체들도 모두 메모리에 올린다.
+- @SrpingBootTest와 같이 사용하는 것을 권장한다.
+
+### MockMvc 메서드
+1. perform()
+- 브라우저에서 서버에 URL을 요청하듯 컨트롤러를 실행 가능하다.
+- MockMvcRequestBuilder의 정적 메서드를 이용해서 생성한다.
+2. andExpect()
+- 응답 결과를 검증할 수 있는 메서드
+- MockMvcResultMatchers의 정적 메서드를 이용해서 ResultMatcher 객체를 생성한다.
+
+[세부 설정 메소드 참고 사이트](https://goodteacher.tistory.com/257)
+
+
+## EC2 배포
+1. 인스턴스 생성
+2. putty 를 사용하여 인스턴스 접속
+3. 인스턴스에 개발 환경 구축
+- 패키지의 정보를 최신 상태로 업데이트
+```
+sudo apt update
+```
+- 자바 파일을 실행하기 위한 jdk 설치
+```
+sudo apt install openjdk-11-jre-headless
+```
+- 배포할 프로젝트가 있는 git repository를 서버 인스턴스에 clone 한 후 build 진행
+- 프로젝트 폴더 > build > libs 경로 안에 jar 파일 생성한 것을 확인
+- jar 파일 실행
+```
+java -jar 프로젝트명-0.0.1-SNAPSHOT.jar
+```
+
+4. 보안 그룹 설정하기
+- 인바운드 규칙 추가
+- http 80, https 443, http 8080 설정
+
+
 
 <br/>
 
