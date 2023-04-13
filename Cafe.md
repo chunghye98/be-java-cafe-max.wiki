@@ -176,8 +176,12 @@ sudo apt install openjdk-11-jre-headless
 - 프로젝트 폴더 > build > libs 경로 안에 jar 파일 생성한 것을 확인
 - jar 파일 실행
 ```
-java -jar 프로젝트명-0.0.1-SNAPSHOT.jar
+nohup java -jar 프로젝트명-0.0.1-SNAPSHOT.jar &
 ```
+- nohup : 무중단 배포
+- & : 백그라운드에서 실행
+- bg : 실행중인 백그라운드 확인 명령어
+- jobs: 실행중인 작업 확인 명령어
 
 4. 보안 그룹 설정하기
 - 인바운드 규칙 추가
