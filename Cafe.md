@@ -369,6 +369,32 @@ public class GlobalExceptionHandler extends DefaultHandlerExceptionResolver {
 [스프링 예외처리 참고](https://mangkyu.tistory.com/204)    
 [@ControllerAdvice, @ExceptionHandler에 대해 잘 설명한 글](https://tecoble.techcourse.co.kr/post/2021-05-10-controller_advice_exception_handler/)
 
+
+## Interceptor
+웹 애플리케이션 내에서 특정한 URI 호출을 가로채는 역할을 한다.    
+기존 컨트롤러의 로직을 수정하지 않고도 사전이나 사후에 제어가 가능하다.
+
+### Flow
+HTTP 요청 -> WAS -> 필터 -> 디스패처 서블릿 -> __스프링 인터셉터__ -> 컨트롤러(핸들러)    
+
+### 스프링 인터셉터
+스프링 MVC가 제공하는 기능으로 체인이 사용 가능하다.
+- prehandle    
+컨트롤러 실행 전, 컨트롤러로 request 들어가기 전 수행, 리턴할 때 true이면 controller url로 이동한다.
+- posthandle    
+컨트롤러 실행 후, view를 response하기 전
+- afterCompletion    
+view를 response한 후
+
+### 사용법
+1. Interceptor 클래스 생성(implements HandlerInterceptor)
+2. 스프링 설정 파일(WebMvcConfigurer)에 Interceptor 등록
+- order(): 인터셉터의 호출 순서 지정, 낮을수록 먼저 지정
+- addPathPatterns() : 인터셉터 적용할 URL 패턴 설정
+- excludePathPatterns(): 인터셉터 제외할 URL 패턴 설정    
+
+[인터셉터 참고글](https://gngsn.tistory.com/153)
+
 <br/>
 
 # 📌 고민한 부분
