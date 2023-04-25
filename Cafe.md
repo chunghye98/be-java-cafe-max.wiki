@@ -570,13 +570,13 @@ if문 안의 조건을 다음과 같이 변경
 session.getAttribute(SessionAttributes.LOGIN_USER.getValue()) == null
 ```
 
-### 문제2
-위와 같이 변경했어도 똑같은 문제 발생했다. ec2의 로그를 보니 어떠한 오류 때문에 /error 페이지로 넘어가는데 이 또한 interceptor에 걸려서 redirection이 계속 걸리고 있었다.
+### 원인2
+위와 같이 변경했어도 똑같은 문제가 발생했다. ec2의 로그를 보니 어떠한 오류 때문에 /error 페이지로 넘어가는데 이 또한 interceptor에 걸려서 redirection이 계속 걸리고 있었다.
 
 ### 해결
 /error도 interceptor에 제외 경로로 추가하여 redirection이 계속 되는 문제를 해결했다.
 
-### 문제3
+### 원인3
 index에서 head fragment를 찾지 못해 계속해서 에러가 발생하고 있었다. 
 
 ### 해결
