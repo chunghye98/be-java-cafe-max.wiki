@@ -541,3 +541,46 @@ addViewControllers는 get만 매핑하는 줄 알고 있었는데, url에 우선
 ### 해결
 addViewControllers 에서 /users/login이 매핑된 코드를 삭제해서 해결하였다.     
 기술을 적용할 때 공식 문서를 먼저 자세히 보는 습관을 들이자.
+
+## 배포 시 리디렉션이 너무 많이 됩니다 페이지 뜨는 문제
+### 원인1 
+```java
+public class LoginCheckInterceptor implements HandlerInterceptor {
+
+    private final Log log = LogFactory.getLog(LoginCheckInterceptor.class);
+
+    @Override
+    public boolean preHandle(final HttpServletRequest request, final HttpServletResponse response, final Object handler) throws Exception {
+        HttpSession session = request.getSession(false);
+        if (session == null || SessionAttributes.LOGIN_USER.getValue() == null) {
+            log.info("intercept url : " + request.getRequestURL());
+            log.info("[미인증 사용자 요청]");
+            response.sendRedirect("/users/login");
+            return false;
+        }
+        return true;
+    }
+}
+```
+SessionAttributes.LOGIN_USER.getValue() == null 라는 오타 때문에 로그인이 되어있어도 항상 user/login으로 가야 했다.
+
+### 해결
+if문 안의 조건을 다음과 같이 변경
+```java
+session.getAttribute(SessionAttributes.LOGIN_USER.getValue()) == null
+```
+
+### 문제2
+위와 같이 변경했어도 똑같은 문제 발생했다. ec2의 로그를 보니 어떠한 오류 때문에 /error 페이지로 넘어가는데 이 또한 interceptor에 걸려서 redirection이 계속 걸리고 있었다.
+
+### 해결
+/error도 interceptor에 제외 경로로 추가하여 redirection이 계속 되는 문제를 해결했다.
+
+### 문제3
+index에서 head fragment를 찾지 못해 계속해서 에러가 발생하고 있었다. 
+
+### 해결
+head fragment의 경로를 인지하지 못한 것이라 생각하여 "/fragment/header :: head" -> "fragment/header :: head" 로 변경해주어 해결했다.
+
+### 느낀점
+로컬에서 돌렸을 때 문제가 없는데 배포했을 때만 문제가 생긴다면 그것은 코드에 문제가 있지만 로컬에서 안 잡힌 것일 수도 있다는 것을 알게 되었다. ec2의 로그도 잘 살펴보자!
